@@ -351,5 +351,4 @@ fn wrapped_main() -> Result<()> {
     let args: Result<Vec<CString>, std::ffi::NulError> = args.map(CString::new).collect();
     let args = args?;
     nix::unistd::execvpe(&CString::new(opts.command)?, &args, &Vec::<CString>::new())?;
-    Ok(())
 }
